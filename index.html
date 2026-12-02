@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PR. Thirija | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    
+    <div class="cursor"></div>
+    <div class="cursor-outline"></div>
+
+    
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    
+    <nav>
+        <h2 class="logo">PR<span>.</span> THIRIJA</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+            <p class="welcome">WELCOME TO MY CREATIVE SPACE ✨</p>
+
+            <h1>Hello, I'm <br>
+                <span>PR. Thirija</span>
+            </h1>
+
+            <h3>I'm a <span class="typing">B.Tech IT Student</span></h3>
+
+            <p class="intro">
+                A passionate first-year Information Technology student
+                exploring the world of programming, creativity and technology.
+            </p>
+
+            <a href="#about" class="btn">Explore My World ↗</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="orbit orbit1"></div>
+            <div class="orbit orbit2"></div>
+
+            <div class="profile">
+                <div class="profile-icon">PT</div>
+                <h2>PR. Thirija</h2>
+                <p>IT Student | Programmer</p>
+                <div class="profile-line"></div>
+                <p class="college-small">Mount Zion College of Engineering and Technology</p>
+            </div>
+        </div>
+
+    </section>
+
+    
+    <section id="about" class="section">
+
+        <p class="section-label">GET TO KNOW ME</p>
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-card">
+            <h3>My Journey Begins Here 🌷</h3>
+
+            <p>
+                Hi! I'm PR. Thirija, a first-year B.Tech Information
+                Technology student at Mount Zion College of Engineering
+                and Technology, Pudukkottai.
+            </p>
+
+            <p>
+                I am interested in programming and technology.
+                I enjoy learning new programming languages, improving
+                my technical knowledge and discovering creative ideas.
+            </p>
+
+            <p>
+                My goal is to become a skilled IT professional and
+                continuously grow through learning and experience.
+            </p>
+        </div>
+
+    </section>
+
+    
+    <section id="skills" class="section">
+
+        <p class="section-label">WHAT I KNOW</p>
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <div class="skill-icon">☕</div>
+                <h3>Java</h3>
+                <p>Object-oriented programming</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>C Programming</h3>
+                <p>Programming fundamentals</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3>C++</h3>
+                <p>Problem-solving and coding</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Programming and logic building</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+    <section id="education" class="section">
+
+        <p class="section-label">MY ACADEMIC JOURNEY</p>
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="education-card">
+            <div class="education-icon">🎓</div>
+
+            <div>
+                <h3>B.Tech - Information Technology</h3>
+                <p>First Year Student</p>
+                <h4>Mount Zion College of Engineering and Technology</h4>
+                <p>Pudukkottai, Tamil Nadu</p>
+            </div>
+        </div>
+
+    </section>
+
+    
+    <section id="contact" class="section">
+
+        <p class="section-label">LET'S CONNECT</p>
+        <h2 class="section-title">Thank <span>You!</span></h2>
+
+        <div class="contact-card">
+            <h3>Thanks for visiting my portfolio 💜</h3>
+            <p>
+                Every expert was once a beginner.
+                This is just the beginning of my journey!
+            </p>
+
+            <a href="#home" class="btn">Back to Top ↑</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 PR. Thirija | Designed with 💜</p>
+    </footer>
+
+    <script>
+        
+        const cursor = document.querySelector(".cursor");
+        const outline = document.querySelector(".cursor-outline");
+
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            cursor.style.left = mouseX + "px";
+            cursor.style.top = mouseY + "px";
+        });
+
+        function animateCursor() {
+            outlineX += (mouseX - outlineX) * 0.15;
+            outlineY += (mouseY - outlineY) * 0.15;
+
+            outline.style.left = outlineX + "px";
+            outline.style.top = outlineY + "px";
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        
+        document.querySelectorAll("a, .skill-card").forEach(item => {
+            item.addEventListener("mouseenter", () => {
+                cursor.classList.add("active");
+                outline.classList.add("active");
+            });
+
+            item.addEventListener("mouseleave", () => {
+                cursor.classList.remove("active");
+                outline.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>
